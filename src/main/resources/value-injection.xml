@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:c="http://www.springframework.org/schema/c"
+	xmlns:p="http://www.springframework.org/schema/p"
+	xmlns:util="http://www.springframework.org/schema/util"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-4.3.xsd">
+
+	<bean id="valueHolder" class="com.jdc.beans.di.ValueHolder"
+		p:localDate="2022-08-10" p:utilDate="2022-08-10" />
+	<bean id="conversionService"
+		class="com.jdc.beans.di.CustomConversionService"
+		c:datePattern="yyyy-MM-dd" />
+
+	<bean id="arrayHolder" class="com.jdc.beans.di.ArrayHolder">
+		<constructor-arg>
+			<array>
+				<value>Java Basic</value>
+				<value>Java FullStack</value>
+				<value>One Stop Bootcamp</value>
+				<value>Spring Framework</value>
+			</array>
+		</constructor-arg>
+	</bean>
+
+	<bean id="setHolder" class="com.jdc.beans.di.SetHolder">
+		<property name="numbers">
+			<set>
+				<value>10</value>
+				<value>20</value>
+				<value>30</value>
+				<value>40</value>
+			</set>
+		</property>
+	</bean>
+
+
+	<bean id="listHolder" class="com.jdc.beans.di.ListHolder">
+		<constructor-arg>
+			<list>
+				<value>SATURDAY</value>
+				<value>SUNDAY</value>
+			</list>
+		</constructor-arg>
+	</bean>
+
+	<bean id="mapHolder" class="com.jdc.beans.di.MapHolder" p:dates-ref="FullStackOnline" />
+
+	<util:map id="FullStackOnline" key-type="java.lang.String"
+		value-type="java.time.LocalDate">
+		<entry key="startDate" value="2022-08-15"></entry>
+		<entry key="endDate" value="2022-12-17"></entry>
+	</util:map>
+</beans>
